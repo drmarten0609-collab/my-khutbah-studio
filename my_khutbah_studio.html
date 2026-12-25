@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="ms">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#064b38">
+<title>My Khutbah Studio</title>
+<style>
+:root{--green:#064b38;--green2:#0b6249;--gold:#d9b45b;--cream:#fbf8ef;--ink:#18352c;--muted:#718078}
+*{box-sizing:border-box}body{margin:0;background:#f3f5f1;color:var(--ink);font-family:Arial,Helvetica,sans-serif}
+header{background:linear-gradient(145deg,#043b2c,#0a654a);color:white;padding:22px 18px 26px;border-radius:0 0 25px 25px}
+.brand{display:flex;align-items:center;gap:12px}.logo{width:54px;height:54px;border:2px solid var(--gold);border-radius:18px 18px 18px 5px;display:grid;place-items:center;color:var(--gold);font-size:28px;background:#ffffff0c}
+.brand h1{font-size:19px;margin:0 0 4px}.brand p{font-size:11px;letter-spacing:1.5px;color:#ead69d;margin:0}
+.welcome{margin-top:24px}.welcome h2{font-size:24px;line-height:1.2;margin:0 0 7px}.welcome p{margin:0;color:#d8e8df;font-size:13px}
+.search{margin-top:18px;display:flex;background:white;border-radius:14px;padding:4px;gap:5px}.search input{min-width:0;flex:1;border:0;padding:11px;background:transparent;font-size:14px;outline:none}.search button{border:0;background:var(--gold);color:#17382c;border-radius:10px;padding:0 15px;font-weight:bold}
+main{padding:18px 15px 95px;max-width:760px;margin:auto}.section-title{display:flex;align-items:center;justify-content:space-between;margin:20px 2px 12px}.section-title h3{margin:0;font-size:17px}.section-title span{font-size:12px;color:var(--muted)}
+.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.tile{border:1px solid #e3e9e3;background:white;border-radius:16px;padding:15px;text-align:left;min-height:112px;color:var(--ink);cursor:pointer;box-shadow:0 3px 10px #17382c08}.tile:active{transform:scale(.98)}.tile .ico{font-size:25px;display:block;margin-bottom:10px}.tile b{display:block;font-size:14px}.tile small{display:block;color:var(--muted);font-size:11px;margin-top:5px;line-height:1.4}
+.feature{background:linear-gradient(120deg,#0a4c38,#147354);color:white;padding:17px;border-radius:17px;display:flex;align-items:center;gap:12px}.feature .big{font-size:35px}.feature b{font-size:15px}.feature p{font-size:12px;color:#d7e9df;margin:5px 0 0}
+.panel{background:white;border:1px solid #e4e9e3;border-radius:17px;padding:16px;margin-top:12px}.panel h3{margin:0 0 7px;font-size:18px}.panel p{font-size:13px;line-height:1.55;color:#5f7068}
+button.primary{background:var(--green);color:white;border:0;border-radius:11px;padding:11px 14px;font-weight:bold;cursor:pointer}button.secondary{background:#edf3ee;color:var(--green);border:1px solid #dbe6dd;border-radius:11px;padding:10px 12px;font-weight:bold;cursor:pointer}
+.page{display:none}.page.active{display:block}.back{border:0;background:none;color:var(--green);font-weight:bold;padding:5px 0 12px;cursor:pointer}
+.item{padding:12px 0;border-bottom:1px solid #edf0eb}.item:last-child{border:0}.item b{font-size:14px}.item small{display:block;color:var(--muted);margin-top:4px;font-size:12px}
+select,input,textarea{font:inherit}.field{width:100%;padding:12px;border:1px solid #dce5dd;border-radius:11px;background:white;margin:6px 0 12px}
+nav{position:fixed;bottom:0;left:0;right:0;background:#fff;border-top:1px solid #e1e8e1;display:flex;justify-content:space-around;padding:9px 4px calc(9px + env(safe-area-inset-bottom));z-index:5}
+nav button{border:0;background:none;color:#728078;font-size:10px;display:grid;gap:4px;justify-items:center;cursor:pointer}nav button strong{font-size:20px;font-weight:normal}nav button.selected{color:var(--green);font-weight:bold}
+.notice{font-size:11px;color:#738078;line-height:1.5;margin-top:15px}
+footer{text-align:center;color:#819087;font-size:11px;padding:15px}
+@media(min-width:600px){.grid{grid-template-columns:repeat(3,minmax(0,1fr))}header{padding-left:max(22px,calc((100% - 720px)/2));padding-right:max(22px,calc((100% - 720px)/2))}}
+</style>
+</head>
+<body>
+<header>
+  <div class="brand"><div class="logo">☪</div><div><h1>My Khutbah Studio</h1><p>ILMU · DAKWAH · SEJARAH</p></div></div>
+  <div class="welcome"><h2>Assalamualaikum 👋</h2><p>Pusat khutbah dan ilmu Islam dari seluruh dunia.</p></div>
+  <div class="search"><input id="searchBox" placeholder="Cari masjid, khutbah atau negara..."><button onclick="searchApp()">Cari</button></div>
+</header>
+<main>
+  <section id="home" class="page active">
+    <div class="section-title"><h3>Terokai My Khutbah Studio</h3><span>Versi 1.0</span></div>
+    <div class="grid">
+      <button class="tile" onclick="showPage('mosques')"><span class="ico">🕌</span><b>Direktori Masjid</b><small>Masjid Jumaat seluruh dunia</small></button>
+      <button class="tile" onclick="showPage('live')"><span class="ico">📡</span><b>Live Khutbah</b><small>Siaran langsung masjid</small></button>
+      <button class="tile" onclick="showPage('replay')"><span class="ico">▶️</span><b>Ulangan Khutbah</b><small>Rakaman khutbah terdahulu</small></button>
+      <button class="tile" onclick="showPage('history')"><span class="ico">📜</span><b>Sejarah Khutbah</b><small>Khutbah sepanjang zaman</small></button>
+      <button class="tile" onclick="showPage('wada')"><span class="ico">📖</span><b>Khutbah Terakhir Nabi</b><small>Khutbah Wada' dan pengajaran</small></button>
+      <button class="tile" onclick="showPage('translator')"><span class="ico">🌍</span><b>Khutbah Translator</b><small>Terjemah ke bahasa pilihan</small></button>
+      <button class="tile" onclick="showPage('favourite')"><span class="ico">⭐</span><b>Koleksi Saya</b><small>Simpan bahan kegemaran</small></button>
+      <button class="tile" onclick="showPage('about')"><span class="ico">ℹ️</span><b>Tentang Aplikasi</b><small>Maklumat My Khutbah Studio</small></button>
+    </div>
+    <div class="section-title"><h3>Fokus utama</h3></div>
+    <div class="feature"><div class="big">🌐</div><div><b>Satu Ummah, Satu Rangkaian Khutbah</b><p>Terokai khutbah dari masjid di seluruh dunia.</p></div></div>
+    <p class="notice">Nota: Ini prototaip awal. Senarai masjid dan siaran langsung sebenar akan disambungkan kepada sumber data serta saluran rasmi masjid.</p>
+  </section>
+
+  <section id="mosques" class="page">
+    <button class="back" onclick="showPage('home')">← Kembali ke utama</button><h2>🕌 Direktori Masjid</h2>
+    <p>Direktori masjid yang mengadakan solat Jumaat di seluruh dunia.</p>
+    <div class="panel"><b>Carian mengikut negara</b><select class="field" id="country"><option>Semua negara</option><option>Malaysia</option><option>Indonesia</option><option>Arab Saudi</option><option>Turki</option><option>Mesir</option><option>Maghribi</option><option>United Kingdom</option><option>Jepun</option></select><button class="primary" onclick="alert('Carian direktori akan berfungsi selepas pangkalan data masjid disambungkan.')">Cari masjid</button></div>
+    <div class="panel"><div class="item"><b>Masjid Negara</b><small>Kuala Lumpur, Malaysia · Contoh entri</small></div><div class="item"><b>Masjid Sultan Salahuddin Abdul Aziz Shah</b><small>Shah Alam, Malaysia · Contoh entri</small></div><div class="item"><b>Masjid al-Haram</b><small>Makkah, Arab Saudi · Contoh entri</small></div></div>
+  </section>
+
+  <section id="live" class="page"><button class="back" onclick="showPage('home')">← Kembali ke utama</button><h2>📡 Live Khutbah</h2><div class="panel"><h3>Siaran langsung seluruh dunia</h3><p>Apabila saluran rasmi masjid tersedia, siaran akan dipaparkan di sini.</p><button class="secondary" onclick="alert('Pautan siaran rasmi akan ditambah selepas disahkan.')">Lihat saluran tersedia</button></div></section>
+  <section id="replay" class="page"><button class="back" onclick="showPage('home')">← Kembali ke utama</button><h2>▶️ Ulangan Khutbah</h2><div class="panel"><p>Rakaman khutbah yang lepas, disusun mengikut tarikh, negara dan tajuk. Rakaman akan dipautkan daripada sumber yang dibenarkan.</p></div></section>
+  <section id="history" class="page"><button class="back" onclick="showPage('home')">← Kembali ke utama</button><h2>📜 Sejarah Khutbah</h2><div class="panel"><div class="item"><b>Zaman Rasulullah SAW</b><small>Khutbah pada zaman awal Islam.</small></div><div class="item"><b>Khulafa al-Rasyidin</b><small>Perkembangan khutbah selepas kewafatan Nabi.</small></div><div class="item"><b>Kerajaan Umaiyah dan Abbasiyah</b><small>Khutbah dalam perkembangan masyarakat Islam.</small></div><div class="item"><b>Zaman Uthmaniyah dan Kesultanan Melayu</b><small>Tradisi khutbah di pelbagai wilayah.</small></div></div></section>
+  <section id="wada" class="page"><button class="back" onclick="showPage('home')">← Kembali ke utama</button><h2>📖 Khutbah Terakhir Nabi</h2><div class="panel"><h3>Khutbah Wada'</h3><p>Ruang ini akan menghimpunkan teks, terjemahan, sumber riwayat dan huraian khutbah terakhir Rasulullah SAW. Setiap petikan akan disertakan rujukan yang boleh disemak.</p></div></section>
+  <section id="translator" class="page"><button class="back" onclick="showPage('home')">← Kembali ke utama</button><h2>🌍 Khutbah Translator</h2><div class="panel"><label>Bahasa asal</label><select class="field"><option>Bahasa Arab</option><option>Bahasa Melayu</option><option>English</option><option>Bahasa Indonesia</option><option>Turki</option></select><label>Terjemahkan kepada</label><select class="field" id="targetLang"><option>Bahasa Melayu</option><option>English</option><option>Bahasa Arab</option><option>Bahasa Indonesia</option><option>Bahasa Jepun</option><option>Mandarin</option><option>Perancis</option><option>Turki</option><option>Urdu</option></select><label>Teks khutbah</label><textarea class="field" id="sourceText" rows="5" placeholder="Tampal teks khutbah di sini..."></textarea><button class="primary" onclick="translateDemo()">Terjemah contoh</button><div id="translationResult" class="panel" style="display:none"></div><p class="notice">Terjemahan automatik sebenar memerlukan sambungan kepada perkhidmatan terjemahan. Semak petikan al-Quran dan hadis dengan sumber asal.</p></div></section>
+  <section id="favourite" class="page"><button class="back" onclick="showPage('home')">← Kembali ke utama</button><h2>⭐ Koleksi Saya</h2><div class="panel"><p>Khutbah dan masjid yang anda simpan akan muncul di sini apabila fungsi simpanan ditambah.</p></div></section>
+  <section id="about" class="page"><button class="back" onclick="showPage('home')">← Kembali ke utama</button><h2>ℹ️ Tentang aplikasi</h2><div class="panel"><h3>My Khutbah Studio</h3><p>Platform untuk meneroka sejarah khutbah, direktori masjid, siaran khutbah, rakaman dan terjemahan pelbagai bahasa.</p><b>Ilmu · Dakwah · Sejarah</b></div></section>
+</main>
+<nav>
+  <button class="selected" data-page="home" onclick="showPage('home')"><strong>⌂</strong>Utama</button>
+  <button data-page="mosques" onclick="showPage('mosques')"><strong>🕌</strong>Masjid</button>
+  <button data-page="live" onclick="showPage('live')"><strong>📡</strong>Live</button>
+  <button data-page="translator" onclick="showPage('translator')"><strong>🌍</strong>Terjemah</button>
+  <button data-page="favourite" onclick="showPage('favourite')"><strong>☆</strong>Simpan</button>
+</nav>
+<script>
+function showPage(id){document.querySelectorAll('.page').forEach(p=>p.classList.remove('active'));document.getElementById(id).classList.add('active');document.querySelectorAll('nav button').forEach(b=>b.classList.toggle('selected',b.dataset.page===id));window.scrollTo(0,0)}
+function searchApp(){const q=document.getElementById('searchBox').value.trim();if(!q){alert('Taip nama masjid, negara atau tajuk khutbah.');return}showPage('mosques');document.getElementById('country').value='Semua negara';alert('Carian "'+q+'" akan disambungkan kepada direktori penuh dalam versi seterusnya.')}
+function translateDemo(){const t=document.getElementById('sourceText').value.trim();if(!t){alert('Sila masukkan teks khutbah dahulu.');return}const box=document.getElementById('translationResult');box.style.display='block';box.innerHTML='<b>Pratonton terjemahan</b><p>Fungsi terjemahan sebenar belum disambungkan. Teks asal anda telah dimasukkan dan boleh dihantar ke enjin terjemahan apabila integrasi tersedia.</p><small>Bahasa sasaran: '+document.getElementById('targetLang').value+'</small>'}
+</script>
+</body>
+</html>
