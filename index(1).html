@@ -1,0 +1,153 @@
+<!DOCTYPE html>
+<html lang="ms">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#064e3b">
+<title>My Khutbah Studio</title>
+<style>
+:root{--green:#064e3b;--green2:#0b6b50;--gold:#d7b45a;--cream:#fbf8ef;--ink:#17231e;--muted:#68766f;--line:#e7e5dc;--white:#fff}
+*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:var(--cream);color:var(--ink);font-family:system-ui,-apple-system,"Segoe UI",sans-serif}
+header{background:linear-gradient(135deg,#043d30,#0b6b50);color:white;padding:18px 18px 24px;border-bottom:4px solid var(--gold)}
+.top{max-width:1050px;margin:auto;display:flex;align-items:center;gap:13px}
+.logo{width:54px;height:54px;flex:none;border:2px solid var(--gold);border-radius:16px;display:grid;place-items:center;background:#ffffff10;font-size:27px}
+.brand h1{font-size:20px;margin:0;letter-spacing:.2px}.brand p{margin:3px 0 0;color:#e9dfbd;font-size:12px}
+.hero{max-width:1050px;margin:25px auto 0;padding:0 2px}.hero h2{font-size:clamp(25px,6vw,39px);line-height:1.12;margin:0 0 10px}.hero p{max-width:650px;color:#e4eee8;margin:0 0 18px;line-height:1.55}
+.searchbar{display:flex;gap:8px;max-width:580px}.searchbar input{flex:1;min-width:0;border:0;border-radius:12px;padding:13px 14px;font-size:15px}.searchbar button{border:0;border-radius:12px;padding:0 17px;background:var(--gold);color:#26352d;font-weight:700}
+nav{position:sticky;top:0;z-index:5;background:#fff;border-bottom:1px solid var(--line);overflow-x:auto;white-space:nowrap;display:flex;gap:4px;padding:8px max(12px,calc((100% - 1050px)/2))}
+nav button{border:0;background:transparent;color:#46564e;padding:10px 12px;border-radius:9px;font-size:13px;font-weight:650;cursor:pointer}nav button.active,nav button:hover{background:#e8f2ed;color:var(--green)}
+main{max-width:1050px;margin:0 auto;padding:22px 16px 90px}.page{display:none}.page.active{display:block}
+h2.section{font-size:23px;margin:4px 0 6px;color:var(--green)}.intro{color:var(--muted);margin:0 0 18px;line-height:1.55}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:13px}
+.card{background:white;border:1px solid var(--line);border-radius:16px;padding:17px;box-shadow:0 4px 14px #193b2810}
+.card .emoji{font-size:27px}.card h3{margin:8px 0 6px;font-size:17px;color:var(--green)}.card p{margin:0;color:var(--muted);font-size:14px;line-height:1.5}
+.action{display:inline-block;margin-top:13px;background:var(--green);color:white;border:0;border-radius:9px;padding:10px 13px;font-weight:650;text-decoration:none;font-size:13px;cursor:pointer}
+.secondary{background:#edf4ef;color:var(--green)}.gold{background:var(--gold);color:#26352d}
+.feature{background:linear-gradient(120deg,#eaf3ed,#fff);border:1px solid #d8e8dd;border-radius:18px;padding:20px;margin:15px 0}
+.feature h3{margin:0 0 7px;color:var(--green)}.feature p{margin:0;color:#53635a;line-height:1.6}
+.toolbar{display:flex;gap:9px;flex-wrap:wrap;margin:12px 0 17px}.toolbar input,.toolbar select,textarea,select,input[type=text]{border:1px solid #d9dfd9;border-radius:10px;padding:11px 12px;font:inherit;background:#fff}.toolbar input{flex:1;min-width:180px}
+.mosque{display:flex;gap:13px;align-items:flex-start}.mosque-icon{width:48px;height:48px;border-radius:13px;background:#e9f2ec;display:grid;place-items:center;font-size:25px;flex:none}
+.tag{display:inline-block;font-size:11px;background:#f5efd9;color:#705a1e;border-radius:30px;padding:4px 8px;margin:7px 4px 0 0}
+.article{background:white;border:1px solid var(--line);border-radius:15px;padding:19px;margin:12px 0;line-height:1.7}.article h3{color:var(--green);margin:0 0 8px}.arabic{font-family:serif;font-size:23px;line-height:2.1;text-align:right;color:#174d3c}
+textarea{width:100%;min-height:155px;resize:vertical;line-height:1.6}.notice{background:#fff7df;border-left:4px solid var(--gold);padding:12px 14px;border-radius:8px;color:#655426;font-size:13px;line-height:1.5;margin:14px 0}
+footer{background:#043d30;color:#dce9e1;text-align:center;padding:22px 16px;font-size:12px;line-height:1.6}
+.empty{padding:20px;text-align:center;color:var(--muted);background:#fff;border-radius:12px}
+@media(min-width:700px){header{padding-left:24px;padding-right:24px}.hero{padding:0 2px}main{padding-top:28px}}
+</style>
+</head>
+<body>
+<header>
+ <div class="top">
+  <div class="logo" aria-label="Lambang My Khutbah Studio">☪</div>
+  <div class="brand"><h1>My Khutbah Studio</h1><p>Ilmu • Dakwah • Sejarah</p></div>
+ </div>
+ <div class="hero">
+  <h2>Khutbah yang menyatukan ummah.</h2>
+  <p>Terokai ilmu khutbah, sejarah, masjid dan bahan bacaan Islam dalam satu ruang. Bina kefahaman, sebarkan manfaat.</p>
+  <div class="searchbar"><input id="globalSearch" placeholder="Cari khutbah, topik atau masjid..." aria-label="Carian"><button onclick="searchAll()">Cari</button></div>
+ </div>
+</header>
+<nav id="nav">
+ <button class="active" data-page="home">Utama</button><button data-page="mosques">Direktori Masjid</button><button data-page="live">Khutbah Langsung</button><button data-page="replay">Rakaman</button><button data-page="history">Sejarah</button><button data-page="wada">Khutbah Wada'</button><button data-page="translator">Penterjemah</button><button data-page="collection">Koleksi Saya</button><button data-page="about">Tentang</button>
+</nav>
+<main>
+<section id="home" class="page active">
+ <h2 class="section">Selamat datang</h2><p class="intro">Pusat rujukan dan penerokaan khutbah Jumaat. Pilih bahagian untuk mula.</p>
+ <div class="grid">
+  <div class="card"><div class="emoji">🕌</div><h3>Direktori Masjid</h3><p>Terokai contoh senarai masjid mengikut lokasi dan negara.</p><button class="action" onclick="showPage('mosques')">Teroka masjid</button></div>
+  <div class="card"><div class="emoji">🎙️</div><h3>Khutbah Langsung</h3><p>Ruang pautan siaran khutbah daripada masjid dan penyedia rasmi.</p><button class="action" onclick="showPage('live')">Lihat siaran</button></div>
+  <div class="card"><div class="emoji">▶️</div><h3>Khutbah Replay</h3><p>Tempat mengumpulkan rakaman khutbah yang boleh diakses.</p><button class="action" onclick="showPage('replay')">Lihat rakaman</button></div>
+  <div class="card"><div class="emoji">📜</div><h3>Sejarah Khutbah</h3><p>Kenali perkembangan khutbah dalam sejarah umat Islam.</p><button class="action" onclick="showPage('history')">Baca sejarah</button></div>
+  <div class="card"><div class="emoji">📖</div><h3>Khutbah Wada'</h3><p>Pengenalan kepada khutbah dan pesanan Nabi Muhammad SAW.</p><button class="action" onclick="showPage('wada')">Baca lanjut</button></div>
+  <div class="card"><div class="emoji">🌐</div><h3>Penterjemah</h3><p>Ruang menyediakan teks asal dan terjemahan khutbah.</p><button class="action" onclick="showPage('translator')">Buka alat</button></div>
+ </div>
+ <div class="feature"><h3>One Ummah, One Khutbah Network</h3><p>Matlamat My Khutbah Studio ialah memudahkan orang ramai menemui bahan khutbah yang bermanfaat merentas bahasa dan sempadan.</p></div>
+</section>
+
+<section id="mosques" class="page">
+ <h2 class="section">Direktori Masjid</h2><p class="intro">Contoh data permulaan. Senarai ini belum mewakili semua masjid dunia dan perlu disahkan sebelum diterbitkan sebagai direktori rasmi.</p>
+ <div class="toolbar"><input id="mosqueSearch" placeholder="Cari nama masjid atau lokasi..." oninput="renderMosques()"><select id="countryFilter" onchange="renderMosques()"><option value="">Semua negara</option><option>Malaysia</option><option>Arab Saudi</option><option>Turkiye</option><option>United Kingdom</option></select></div>
+ <div id="mosqueList" class="grid"></div>
+</section>
+
+<section id="live" class="page">
+ <h2 class="section">Khutbah Langsung</h2><p class="intro">Pautan siaran langsung perlu datang daripada saluran rasmi masjid atau penyiar.</p>
+ <div class="notice">Tiada siaran langsung disambungkan dalam versi asas ini. Tambahkan pautan YouTube atau laman rasmi yang dibenarkan pada kod apabila sudah tersedia.</div>
+ <div class="grid">
+  <div class="card"><div class="emoji">📡</div><h3>Ruang siaran masjid</h3><p>Letakkan pautan live rasmi, nama masjid, bahasa khutbah dan waktu siaran.</p></div>
+  <div class="card"><div class="emoji">🌍</div><h3>Carian mengikut negara</h3><p>Direka untuk menapis siaran mengikut rantau dan bahasa.</p></div>
+ </div>
+</section>
+
+<section id="replay" class="page">
+ <h2 class="section">Khutbah Replay</h2><p class="intro">Koleksi rakaman khutbah terdahulu. Gunakan pautan yang diterbitkan secara rasmi dan hormati hak cipta pemilik rakaman.</p>
+ <div class="toolbar"><input id="replaySearch" placeholder="Cari tajuk atau tema..." oninput="renderReplays()"></div><div id="replayList" class="grid"></div>
+</section>
+
+<section id="history" class="page">
+ <h2 class="section">Sejarah Khutbah</h2><p class="intro">Gambaran ringkas perkembangan khutbah dalam beberapa zaman sejarah Islam.</p>
+ <div class="article"><h3>Zaman Rasulullah SAW</h3><p>Khutbah Jumaat menjadi sebahagian daripada ibadah dan pendidikan masyarakat Muslim. Nabi Muhammad SAW menyampaikan peringatan, ajaran agama dan panduan kehidupan kepada para sahabat.</p></div>
+ <div class="article"><h3>Khulafa' al-Rasyidin</h3><p>Khutbah terus berperanan sebagai nasihat agama dan kepimpinan masyarakat. Para khalifah menyampaikan peringatan serta urusan umat kepada masyarakat.</p></div>
+ <div class="article"><h3>Dinasti Umayyah dan Abbasiyah</h3><p>Institusi khutbah berkembang seiring perkembangan bandar, masjid dan pentadbiran. Khutbah menjadi saluran pengajaran agama dan komunikasi awam.</p></div>
+ <div class="article"><h3>Empayar Uthmaniyyah</h3><p>Masjid-masjid besar menjadi pusat ibadah dan pendidikan. Tradisi khutbah berkembang dalam pelbagai wilayah dan bahasa masyarakat setempat.</p></div>
+ <div class="article"><h3>Kesultanan Melayu</h3><p>Khutbah berkembang dalam tradisi Islam Alam Melayu, dengan penggunaan bahasa Arab bagi rukun khutbah dan bahasa tempatan untuk penyampaian ilmu serta peringatan.</p></div>
+ <div class="notice">Nota: Ini ringkasan pengenalan, bukan kajian akademik lengkap. Tarikh, tokoh dan contoh khusus perlu disemak melalui sumber sejarah yang berautoriti.</div>
+</section>
+
+<section id="wada" class="page">
+ <h2 class="section">Khutbah Wada' (Khutbah Perpisahan)</h2><p class="intro">Khutbah Wada' merujuk kepada pesanan Nabi Muhammad SAW ketika Haji Wada'. Riwayat berkaitan pesanan ini terdapat dalam beberapa sumber hadis dengan lafaz dan susunan yang berbeza.</p>
+ <div class="article"><h3>Antara tema utama pesanan</h3><ul><li>Menjaga kehormatan nyawa, harta dan maruah manusia.</li><li>Menunaikan amanah dan menghindari kezaliman.</li><li>Berbuat baik serta menunaikan hak dalam hubungan kekeluargaan.</li><li>Berpegang teguh kepada petunjuk Allah dan ajaran Rasul-Nya.</li><li>Menyampaikan ilmu dan pesanan kepada orang lain dengan amanah.</li></ul></div>
+ <div class="notice">Penting: Teks yang sering dinamakan “teks penuh Khutbah Wada'” ialah himpunan beberapa riwayat, bukan semestinya satu transkrip tunggal yang seragam. Semak sumber hadis dan penilaian ulama sebelum memetik sesuatu lafaz sebagai sabda Nabi SAW.</div>
+ <div class="article"><h3>Ruang nota dan rujukan</h3><p>Masukkan rujukan kitab, nombor hadis, status riwayat dan terjemahan yang disemak oleh pihak berilmu sebelum menerbitkan teks penuh.</p></div>
+</section>
+
+<section id="translator" class="page">
+ <h2 class="section">Penterjemah Khutbah</h2><p class="intro">Sediakan teks khutbah asal dan draf terjemahan untuk disemak.</p>
+ <label for="sourceText"><b>Teks khutbah asal</b></label><textarea id="sourceText" placeholder="Tampal teks khutbah di sini..."></textarea>
+ <div class="toolbar"><select id="lang"><option value="Bahasa Melayu">Bahasa Melayu</option><option value="English">English</option><option value="العربية">العربية</option><option value="日本語">日本語</option><option value="Français">Français</option></select><button class="action" onclick="prepareTranslation()">Sediakan ruang terjemahan</button><button class="action secondary" onclick="copySource()">Salin teks asal</button></div>
+ <label for="translationText"><b>Terjemahan / hasil semakan</b></label><textarea id="translationText" placeholder="Masukkan terjemahan yang telah dibuat atau disemak..."></textarea>
+ <div class="notice" id="translationNote">Versi ini tidak mempunyai enjin terjemahan automatik atau sambungan AI. Terjemahan perlu dimasukkan dan disemak sendiri. Kekalkan teks al-Quran dan hadis dalam bentuk asal bersama rujukannya.</div>
+</section>
+
+<section id="collection" class="page">
+ <h2 class="section">Koleksi Saya</h2><p class="intro">Simpan tajuk khutbah atau nota kegemaran pada peranti ini.</p>
+ <div class="toolbar"><input id="favInput" placeholder="Masukkan tajuk atau nota..."><button class="action" onclick="addFavourite()">Simpan</button></div><div id="favList"></div>
+</section>
+
+<section id="about" class="page">
+ <h2 class="section">Tentang My Khutbah Studio</h2>
+ <div class="article"><h3>Visi</h3><p>Menjadi ruang digital yang membantu masyarakat menemui, memahami dan berkongsi ilmu khutbah serta sejarah Islam dengan bertanggungjawab.</p><h3>Misi</h3><ul><li>Menghubungkan pengguna dengan sumber khutbah yang sahih dan rasmi.</li><li>Menyokong pembelajaran merentas bahasa.</li><li>Menghargai sejarah dan kepelbagaian tradisi masjid.</li><li>Mengutamakan ketepatan rujukan dan adab ilmu.</li></ul></div>
+ <div class="notice">Maklumat masjid, siaran langsung dan rakaman dalam aplikasi sebenar memerlukan pangkalan data serta kebenaran/sumber rasmi. Jangan anggap contoh kandungan sebagai pengesahan siaran atau jadual masjid.</div>
+</section>
+</main>
+<footer>☪ My Khutbah Studio<br>Ilmu • Dakwah • Sejarah<br><span>Versi prototaip HTML — kandungan dan fungsi boleh dikembangkan.</span></footer>
+<script>
+const mosques=[
+ {name:"Masjid Negara",place:"Kuala Lumpur, Malaysia",country:"Malaysia",detail:"Masjid kebangsaan Malaysia; semak laman rasmi untuk maklumat khutbah dan aktiviti."},
+ {name:"Masjid Sultan Salahuddin Abdul Aziz Shah",place:"Shah Alam, Selangor, Malaysia",country:"Malaysia",detail:"Dikenali sebagai Masjid Negeri Selangor; semak saluran rasmi bagi jadual dan siaran."},
+ {name:"Masjid al-Haram",place:"Makkah, Arab Saudi",country:"Arab Saudi",detail:"Masjid suci di Makkah; jadual dan siaran tertakluk kepada saluran rasmi."},
+ {name:"Masjid an-Nabawi",place:"Madinah, Arab Saudi",country:"Arab Saudi",detail:"Masjid Nabi di Madinah; rujuk pihak berkuasa rasmi untuk maklumat terkini."},
+ {name:"Süleymaniye Mosque",place:"Istanbul, Turkiye",country:"Turkiye",detail:"Masjid bersejarah era Uthmaniyyah."},
+ {name:"London Central Mosque",place:"London, United Kingdom",country:"United Kingdom",detail:"Masjid dan pusat Islam di London."}
+];
+const replays=[
+ {title:"Amanah dalam Kehidupan",theme:"Akhlak • Amanah",desc:"Contoh tajuk khutbah untuk koleksi rakaman. Pautan rakaman belum ditambah."},
+ {title:"Kepentingan Menuntut Ilmu",theme:"Pendidikan • Ilmu",desc:"Contoh tajuk khutbah untuk koleksi rakaman. Pautan rakaman belum ditambah."},
+ {title:"Rahmat dan Kasih Sayang",theme:"Keluarga • Masyarakat",desc:"Contoh tajuk khutbah untuk koleksi rakaman. Pautan rakaman belum ditambah."}
+];
+function showPage(id){document.querySelectorAll('.page').forEach(p=>p.classList.toggle('active',p.id===id));document.querySelectorAll('nav button').forEach(b=>b.classList.toggle('active',b.dataset.page===id));window.scrollTo({top:0,behavior:'smooth'});}
+document.querySelectorAll('nav button').forEach(b=>b.addEventListener('click',()=>showPage(b.dataset.page)));
+function renderMosques(){let q=(document.getElementById('mosqueSearch').value||'').toLowerCase(),c=document.getElementById('countryFilter').value;let a=mosques.filter(m=>(m.name+' '+m.place).toLowerCase().includes(q)&&(!c||m.country===c));document.getElementById('mosqueList').innerHTML=a.length?a.map(m=>`<div class="card"><div class="mosque"><div class="mosque-icon">🕌</div><div><h3>${m.name}</h3><p>${m.place}</p><span class="tag">${m.country}</span></div></div><p style="margin-top:12px">${m.detail}</p></div>`).join(''):'<div class="empty">Tiada hasil carian.</div>'}
+function renderReplays(){let q=(document.getElementById('replaySearch').value||'').toLowerCase();let a=replays.filter(x=>(x.title+' '+x.theme).toLowerCase().includes(q));document.getElementById('replayList').innerHTML=a.map(x=>`<div class="card"><div class="emoji">▶️</div><h3>${x.title}</h3><span class="tag">${x.theme}</span><p style="margin-top:9px">${x.desc}</p></div>`).join('')||'<div class="empty">Tiada hasil carian.</div>'}
+function searchAll(){let q=document.getElementById('globalSearch').value.trim();if(!q)return;document.getElementById('mosqueSearch').value=q;showPage('mosques');renderMosques();if(!document.getElementById('mosqueList').textContent.includes('Tiada hasil'))return;document.getElementById('replaySearch').value=q;showPage('replay');renderReplays();}
+function prepareTranslation(){let t=document.getElementById('sourceText').value.trim();let l=document.getElementById('lang').value;if(!t){alert('Masukkan teks khutbah dahulu.');return;}document.getElementById('translationNote').textContent='Bahasa sasaran: '+l+'. Ini hanya menyediakan ruang kerja; terjemahan automatik belum disambungkan. Semak maksud, istilah agama dan petikan al-Quran/hadis dengan teliti.';document.getElementById('translationText').focus();}
+function copySource(){let t=document.getElementById('sourceText').value;if(!t){alert('Tiada teks untuk disalin.');return;}if(navigator.clipboard){navigator.clipboard.writeText(t).then(()=>alert('Teks asal disalin.')).catch(()=>alert('Tidak dapat menyalin secara automatik pada pelayar ini.'));}else{document.getElementById('sourceText').select();alert('Pilih dan salin teks secara manual.');}}
+function getFav(){try{return JSON.parse(localStorage.getItem('mks_favs')||'[]')}catch(e){return []}}
+function saveFav(a){try{localStorage.setItem('mks_favs',JSON.stringify(a))}catch(e){alert('Storan pelayar tidak tersedia.');}}
+function renderFav(){let a=getFav();document.getElementById('favList').innerHTML=a.length?a.map((x,i)=>`<div class="article"><b>⭐ ${escapeHtml(x)}</b><button class="action secondary" onclick="removeFavourite(${i})">Padam</button></div>`).join(''):'<div class="empty">Belum ada koleksi disimpan.</div>'}
+function addFavourite(){let x=document.getElementById('favInput').value.trim();if(!x)return;let a=getFav();a.unshift(x);saveFav(a);document.getElementById('favInput').value='';renderFav();}
+function removeFavourite(i){let a=getFav();a.splice(i,1);saveFav(a);renderFav();}
+function escapeHtml(s){return s.replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));}
+renderMosques();renderReplays();renderFav();
+</script>
+</body></html>
