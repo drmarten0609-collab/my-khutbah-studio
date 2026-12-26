@@ -135,6 +135,23 @@ const replays=[
  {title:"Kepentingan Menuntut Ilmu",theme:"Pendidikan • Ilmu",desc:"Contoh tajuk khutbah untuk koleksi rakaman. Pautan rakaman belum ditambah."},
  {title:"Rahmat dan Kasih Sayang",theme:"Keluarga • Masyarakat",desc:"Contoh tajuk khutbah untuk koleksi rakaman. Pautan rakaman belum ditambah."}
 ];
+ const bgMusic=document.getElementById('bgMusic');
+const musicToggle=document.getElementById('musicToggle');
+
+bgMusic.volume=0.22;
+
+function toggleMusic(){
+  if(bgMusic.paused){
+    bgMusic.play().then(()=>{
+      musicToggle.textContent='🎵 Muzik ON';
+    }).catch(()=>{
+      musicToggle.textContent='⚠️ Cuba lagi';
+    });
+  }else{
+    bgMusic.pause();
+    musicToggle.textContent='🎵 Muzik OFF';
+  }
+}
 function showPage(id){document.querySelectorAll('.page').forEach(p=>p.classList.toggle('active',p.id===id));document.querySelectorAll('nav button').forEach(b=>b.classList.toggle('active',b.dataset.page===id));window.scrollTo({top:0,behavior:'smooth'});}
 document.querySelectorAll('nav button').forEach(b=>b.addEventListener('click',()=>showPage(b.dataset.page)));
 function renderMosques(){let q=(document.getElementById('mosqueSearch').value||'').toLowerCase(),c=document.getElementById('countryFilter').value;let a=mosques.filter(m=>(m.name+' '+m.place).toLowerCase().includes(q)&&(!c||m.country===c));document.getElementById('mosqueList').innerHTML=a.length?a.map(m=>`<div class="card"><div class="mosque"><div class="mosque-icon">🕌</div><div><h3>${m.name}</h3><p>${m.place}</p><span class="tag">${m.country}</span></div></div><p style="margin-top:12px">${m.detail}</p></div>`).join(''):'<div class="empty">Tiada hasil carian.</div>'}
